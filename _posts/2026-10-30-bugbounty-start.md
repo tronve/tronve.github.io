@@ -1,8 +1,12 @@
 ---
 title: "버그바운티 공부를 시작하며: 규칙부터 읽기"
+description: "공부를 시작하기 전에 HSPACE 버그바운티 프로그램의 규칙을 읽고 정리했다"
 date: 2026-10-30 10:40:00 +0900
-categories: [Bug Bounty]
+categories: [보안, 버그바운티]
 tags: [bug-bounty, responsible-disclosure, hspace, hve]
+image:
+  path: /assets/img/covers/bugbounty.webp
+  alt: "허락받은 범위 안과 밖"
 ---
 
 버그바운티는 기업이나 기관이 자신의 서비스에서 취약점을 찾아 제보한 사람에게 보상을 주는 제도다. 공부를 시작하기 전에, 실제 프로그램의 규칙을 하나 골라 꼼꼼히 읽어 보았다. HSPACE가 운영하는 버그바운티 프로그램(HVE, HSPACE Vulnerabilities and Exposures)이다.

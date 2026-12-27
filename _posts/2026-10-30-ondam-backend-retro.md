@@ -1,8 +1,12 @@
 ---
-title: "온담 백엔드 회고: 폴백, 타임아웃, 그리고 LLM에게 맡기지 말아야 할 것"
+title: "온담: 폴백이 숨긴 장애와 느린 AI 다루기"
+description: "가족 건강 기록 서비스의 백엔드를 맡아, AI가 실패하거나 느리거나 틀려도 서비스가 흔들리지 않게 고친 기록"
 date: 2026-10-30 11:00:00 +0900
-categories: [개발]
+categories: [백엔드]
 tags: [spring-boot, jpa, transaction, openai, whisper, aws, troubleshooting]
+image:
+  path: /assets/img/covers/ondam.webp
+  alt: "AI 호출을 트랜잭션 밖으로 빼고 15초 상한을 둠"
 ---
 
 가족이 서로의 매일 건강 기록을 확인하고, AI가 그 기록을 해석해 주는 서비스 **온담**의 백엔드를 기획부터 배포, 장애 대응까지 맡았다. 외부 AI 서비스와 연동하면서 겪은 문제들이 특히 많은 것을 가르쳐 줬다.
@@ -13,7 +17,7 @@ tags: [spring-boot, jpa, transaction, openai, whisper, aws, troubleshooting]
 | --- | --- |
 | 형태 | 해커톤 팀 프로젝트, 이후 공모전 출품 · 2026.07 ~ 2026.08 |
 | 팀 | 백엔드 2 · 프론트엔드 2 · 기획 1 · 디자인 1 |
-| 역할 | 백엔드 — 질문·기록·일지·리포트·편지·검진 도메인, 배포 인프라, AI 연동 |
+| 역할 | 백엔드(PR 45건): 질문·기록·일지·리포트·편지·검진 도메인, 배포 인프라, AI 연동 |
 | 기술 | Java 17, Spring Boot, Spring Data JPA, MySQL 8.4, WebClient, AWS EC2·RDS·S3, Nginx, OpenAI GPT·Whisper |
 | 링크 | [GitHub](https://github.com/Dream-of-WildGeese/Wild_Geese_back) |
 

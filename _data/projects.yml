@@ -1,0 +1,126 @@
+# 홈의 "대표 프로젝트"와 Projects 페이지가 함께 쓰는 데이터입니다.
+# featured: 커버와 함께 크게 보여 줄 프로젝트 / team: 팀으로 만든 서비스 / others: 짧게 적을 프로젝트
+
+featured:
+  - name: DrimFlow 실행 엔진
+    url: /posts/drimflow-execution-engine/
+    cover: drimflow-engine
+    alt: 승인을 기다리다 멈춘 실행이 재시작 뒤 이어지는 흐름
+    summary: Spring 앱에 넣어 쓰는 워크플로 엔진. 배포하거나 재시작해도 실행이 정확히 한 번만 이어집니다.
+    stat: 팀 전체 테스트 1,308개
+    stat_label: 멈췄다 켜져도 정확히 한 번 실행
+    period: 2026.09 - 2026.12
+    team: 드림시스 산학협력 캡스톤, 백엔드 3명
+    role: 실행 API, 엔진, 트랜잭션, MQTT
+    tech: Java 21, Spring Boot 4, PostgreSQL 17, Testcontainers, GitHub Actions
+    results:
+      - 실행 기록만 다시 읽으면 멈춘 곳부터 이어지도록 설계
+      - 동시에 온 두 승인 신호는 DB 제약으로 하나만 반영 (202 하나, 409 하나)
+      - 내 PR 52건, v1.0.0부터 v1.4.0까지 릴리스
+    links:
+      - { label: 롤백 트러블슈팅, url: /posts/drimflow-rollback/ }
+    note: 산학협력 과제라 저장소는 비공개입니다.
+
+  - name: DrimFlow 서버 안정성
+    url: /posts/postgres-dr-lab/
+    cover: postgres-dr-lab
+    alt: DB 서버 삭제 뒤 서비스 재개까지 수동 15분 45초, 명령 하나로 55~58초
+    summary: DB 서버를 지우고, 버전을 되돌리고, 보안을 점검하며 주문이 사라지거나 두 번 처리되지 않는지 확인했습니다.
+    stat: 15분 45초 → 55~58초
+    stat_label: DB 서버를 지운 뒤 서비스가 돌아올 때까지
+    period: 2026.12
+    team: DrimFlow 고도화 과제, 개인
+    role: 설계, 구축, 훈련, 측정
+    tech: PostgreSQL 17, Ansible, Terraform, k3s, Helm, ArgoCD, Prometheus, Grafana, Ubuntu Server
+    results:
+      - 명령 하나로 55~58초 만에 서비스 재개 (3회 측정, 첫 수동 훈련은 15분 45초)
+      - 감시 서버와 백업 서버가 서로를 확인하고 31~32초 만에 알림
+      - 주문이 들어오는 중에 Kubernetes에서 버전을 6번 바꿔 멈춘 주문 0건
+      - ISMS-P 기준으로 서버 5대를 자체 점검해 확인 기준 33개 통과에서 67개로 (인증 심사 아님)
+    links:
+      - { label: 되돌리자 멈춘 주문, url: /posts/kubernetes-rollback-drain/ }
+      - { label: 보안 점검, url: /posts/security-audit-isms-p/ }
+      - { label: 재고가 1개 어긋난 이유, url: /posts/inventory-off-by-one/ }
+      - { label: GitHub, url: "https://github.com/tronve/postgres-backup-dr-lab" }
+
+  - name: EKS 공급망 보안
+    url: /posts/whitehat-4th-project-retro/
+    cover: eks-supply-chain
+    alt: 공격 시나리오 11개 중 8개는 처음부터 차단, 3개는 고친 뒤 차단
+    summary: 오픈소스만으로 CI, 배포 시점, 런타임 세 계층을 세우고 공격 시나리오 11개를 직접 실행했습니다.
+    stat: 8/11 → 11/11
+    stat_label: 차단하거나 탐지한 공격 시나리오
+    period: 2026.08 - 2026.10
+    team: 화이트햇 스쿨 4기, 8명
+    role: PM, CI 파이프라인과 IAM 권한, 시크릿 탐지
+    tech: AWS EKS, ECR, IAM(OIDC), Terraform, GitHub Actions, Kyverno, Cosign, Falco, Trivy, Gitleaks
+    results:
+      - 처음에 어긋난 3개의 원인을 찾아 고친 뒤 모두 차단하거나 탐지
+      - 정책이 실제로 막는지 시험하는 점검 스크립트로 이틀 동안 이상 2건을 더 발견
+      - 병합 전 이미지가 정상 서명을 받던 길을 IAM 신뢰 조건으로 차단
+    links:
+      - { label: Ready인데 막지 못한 정책, url: /posts/kyverno-ready-but-not-enforcing/ }
+      - { label: GitHub, url: "https://github.com/WHS4-learning-crew/whitehat-supply-chain-security" }
+
+  - name: Linux seccomp 성능 개선
+    url: /posts/seccomp-deny-cache/
+    cover: seccomp-deny-cache
+    alt: 거부 검사 한 번에 595ns에서 90ns로
+    summary: 커널이 같은 거부를 매번 다시 계산하는 문제를 패치로 줄이고, 측정과 무작위 시험으로 확인했습니다.
+    stat: 595ns → 90ns
+    stat_label: 거부되는 시스템 호출 한 번의 검사 시간
+    period: 2026년 2학기
+    team: 리눅스시스템응용설계 강의, 4명
+    role: 기획과 PM, 거부 캐시 설계와 구현, 측정
+    tech: C, Linux 6.18(seccomp, BPF), sysctl, tracepoint, gdb, Shell
+    results:
+      - 거부 검사 시간 85% 감소, 필터가 길어져도 일정
+      - 무작위 필터 5만 건을 기존 동작과 비교해 불일치 0건
+      - 팀이 만든 자동 직통으로 알림 왕복 시간 최대 96% 감소
+    links:
+      - { label: GitHub, url: "https://github.com/tronve/seccomp-perf" }
+
+team:
+  - name: 사자록
+    url: /posts/sajarok-ai-evidence/
+    summary: 회고를 AI가 스토리 카드로 정리해 주는 서비스
+    period: 2026.11
+    team: 멋쟁이사자처럼 중앙대 해커톤, 백엔드 3명
+    result: AI가 인용한 문장을 원문과 대조해, 원문에 없는 근거는 화면에 나가지 않게 했습니다.
+    tech: Java, Spring Boot, JPA, MySQL, Flyway
+    repo: https://github.com/likelion14th-Sajahou/Sajahou_back
+
+  - name: Tour De Run
+    url: /posts/tour-de-run-firestore-rules/
+    summary: 팀이 함께 서울에서 부산까지 달리는 러닝 앱
+    period: 2026.10 - 2026.12
+    team: 캡스톤 4명, PM
+    result: 서버 없이 Firestore 보안 규칙만으로 팀 생성, 참여, 승계, 삭제를 구현했습니다.
+    tech: Kotlin, Jetpack Compose, Firebase
+    repo: https://github.com/TourDeRun/TourDeRun
+
+  - name: 온담
+    url: /posts/ondam-backend-retro/
+    summary: 떨어져 사는 가족이 서로의 건강 기록을 챙기는 서비스
+    period: 2026.07 - 2026.08
+    team: 멋쟁이사자처럼 중앙 해커톤, 6명 중 백엔드 2명
+    result: 폴백에 가려진 AI 장애를 찾아내고, 외부 AI 호출에 15초 상한을 두었습니다.
+    tech: Java 17, Spring Boot, MySQL, AWS EC2·RDS·S3, OpenAI
+    repo: https://github.com/Dream-of-WildGeese/Wild_Geese_back
+
+  - name: 미리살핌
+    url: /posts/mirisalpim-retro/
+    summary: AI 사기범과 대화하며 금융사기 대응을 연습하는 서비스
+    period: 2026.08 - 2026.09
+    team: 금융 AI Challenge 출품, 4명
+    result: Django 모델 11개를 설계하고, 배포 DB의 pgvector 지원을 먼저 확인해 구조를 확정했습니다.
+    tech: Python, Django, PostgreSQL, pgvector
+    repo: https://github.com/2026-finance-ai-challenge-team-1234/mirisalpim-web
+
+others:
+  - name: EV 배터리 셀 단위 조기경보
+    detail: Firebase 연동과 배포, React 실시간 대시보드를 맡았습니다. 열 이상을 평균 8.4초 만에 감지했습니다(규칙 기반 32.1초). IoT 가전분야 캡스톤디자인 경진대회 아이디어상.
+  - name: PITA
+    detail: 발표와 면접을 도와주는 AI 코칭 서비스의 백엔드를 설계했습니다. 중앙대 경영경제대학 창업 공모전 우수상.
+  - name: 바이브코딩 공모전
+    detail: 실시간 AI로 프레젠테이션을 돕는 서비스를 Python과 FastAPI로 만들었습니다.

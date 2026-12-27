@@ -1,0 +1,38 @@
+<!-- 첫 페이지 맨 위: 한 줄 소개와 대표 프로젝트 (내용은 _data/projects.yml) -->
+<section class="tv-intro">
+  <h1>만든 기능도, 정상 표시도<br>직접 돌려 확인합니다</h1>
+  <p>
+    워크플로 엔진을 만들고, 서버를 지워 가며 복구를 연습하는<br class="tv-br">
+    백엔드·DevOps 개발자 권민찬입니다.
+  </p>
+  <div class="tv-actions">
+    <a class="tv-btn tv-btn-primary" href="{{ '/projects/' | relative_url }}">프로젝트 보기</a>
+    <a class="tv-btn" href="{{ '/about/' | relative_url }}">소개</a>
+  </div>
+</section>
+
+{% assign lead = site.data.projects.featured | first %}
+<section class="tv-featured" aria-label="대표 프로젝트">
+  <h2>대표 프로젝트</h2>
+  <div class="tv-featured-grid">
+    <a class="tv-lead" href="{{ lead.url | relative_url }}">
+      <img
+        src="{{ '/assets/img/covers/' | append: lead.cover | append: '.webp' | relative_url }}"
+        width="1200"
+        height="630"
+        alt="{{ lead.alt }}"
+      >
+      <strong>{{ lead.name }}</strong>
+      <span>{{ lead.summary }}</span>
+    </a>
+    <div class="tv-stats">
+      {% for project in site.data.projects.featured offset: 1 %}
+        <a href="{{ project.url | relative_url }}">
+          <b>{{ project.stat }}</b>
+          <span>{{ project.stat_label }}</span>
+          <strong>{{ project.name }}</strong>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

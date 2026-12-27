@@ -1,8 +1,12 @@
 ---
 title: "금융보안원 「금융분야 제로트러스트 보안 안내서」 기사를 읽고"
+description: "금융권이 내부는 안전하다는 전제를 내려놓고 있다. 기사로 읽은 내용과 내 프로젝트를 돌아본 생각"
 date: 2026-10-30 10:20:00 +0900
-categories: [논문/컨퍼런스]
+categories: [보안, 클라우드]
 tags: [zero-trust, ztna, cloud-security, network-separation]
+image:
+  path: /assets/img/covers/zero-trust.webp
+  alt: "7개 영역 21개 점검 항목"
 ---
 
 클라우드 보안에 관심을 갖게 된 계기 중 하나가 금융보안원의 제로트러스트 안내서에 관한 기사였다. 기사로 읽은 내용과 그때 했던 생각을 정리해 둔다.

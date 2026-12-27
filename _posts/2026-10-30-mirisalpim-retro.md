@@ -1,8 +1,12 @@
 ---
-title: "미리살핌 회고: AI 사기범과 대화하는 금융사기 모의훈련 서비스"
+title: "미리살핌: 전제부터 확인한 AI 금융사기 모의훈련"
+description: "AI 사기범과 대화하며 대응을 연습하는 서비스에서 DB를 설계하고, 모두가 맞다고 여긴 전제를 하나씩 확인한 기록"
 date: 2026-10-30 11:10:00 +0900
-categories: [공모전/자격증]
+categories: [백엔드]
 tags: [finance-ai-challenge, django, postgresql, pgvector, rag, railway, erd]
+image:
+  path: /assets/img/covers/mirisalpim.webp
+  alt: "사기범의 말에서 알아챘어야 할 단서를 표시한 대화"
 ---
 
 **2026 금융 AI Challenge**(금융보안원 주최)에 출품한 팀 프로젝트 **미리살핌**을 정리한다. AI가 보이스피싱·스미싱 사기범 역할을 맡아 사용자와 대화하고, 대화가 끝나면 어느 지점에서 알아챘어야 했는지 진단해 주는 모의훈련 서비스다. 나는 DB 설계·구축과 배포 DB 검증, 그리고 기획 일부를 맡았다.
@@ -13,7 +17,7 @@ tags: [finance-ai-challenge, django, postgresql, pgvector, rag, railway, erd]
 | --- | --- |
 | 형태 | 2026 금융 AI Challenge(금융보안원 주최) 출품 팀 프로젝트 · 2026.08 ~ 2026.09 |
 | 팀 | 4명 (기획·데이터, AI·프롬프트, 백엔드, 프론트엔드) |
-| 역할 | 백엔드 — DB 설계·구축, 배포 DB 검증 · 기획 — 아이디어 리서치, 경쟁 서비스 조사, 기능명세서 작성, ERD 검토 |
+| 역할 | 백엔드: DB 설계·구축, 배포 DB 검증<br>기획: 아이디어 리서치, 경쟁 서비스 조사, 기능명세서 작성, ERD 검토 |
 | 기술 | Python, Django, PostgreSQL·pgvector, Docker Compose, Railway, GitHub |
 | 링크 | [GitHub](https://github.com/2026-finance-ai-challenge-team-1234/mirisalpim-web) · [서비스](https://mirisalpim-web.vercel.app) |
 

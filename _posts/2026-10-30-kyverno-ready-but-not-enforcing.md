@@ -1,8 +1,12 @@
 ---
 title: "Kyverno 정책은 Ready였는데, 왜 막지 못했나"
+description: "정책은 켜져 있었고 오류도 없었다. 그런데 서명되지 않은 이미지가 그대로 배포됐다"
 date: 2026-10-30 10:10:00 +0900
-categories: [블로그/기술문서]
+categories: [보안, 클라우드]
 tags: [kubernetes, kyverno, admission-webhook, eks, supply-chain]
+image:
+  path: /assets/img/covers/kyverno-ready.webp
+  alt: "웹훅 타임아웃 60초가 상한 30초를 넘어 등록되지 않음"
 ---
 
 화이트햇 스쿨 4기 팀 프로젝트에서 AWS EKS 클러스터에 공급망 보안 체계를 구축하고, 실제 사례 기반 공격 시나리오 11개로 검증했다. 그중 가장 많이 배운 것은 "미서명 이미지 배포" 시나리오였다. 정책은 분명히 켜져 있었는데 막지 못했다.

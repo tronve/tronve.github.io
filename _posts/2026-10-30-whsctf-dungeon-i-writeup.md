@@ -1,8 +1,12 @@
 ---
 title: "[WHS CTF] dungeon-i: WebSocket 위의 Blind SQL Injection"
+description: "참과 거짓만 돌려주는 WebSocket 검색 기능에서 48자 비밀번호를 한 글자씩 알아낸 풀이"
 date: 2026-10-30 11:30:00 +0900
-categories: [CTF/Wargame]
+categories: [보안, CTF]
 tags: [ctf, web, sql-injection, blind-sqli, websocket, sqlite, whitehat-school]
+image:
+  path: /assets/img/covers/ctf-dungeon-i.webp
+  alt: "16가지 후보를 네 번의 질문으로 하나까지 좁히는 이분 탐색"
 ---
 
 화이트햇 스쿨 CTF에서 푼 웹 문제 `dungeon-i`의 풀이다. WebSocket으로 동작하는 검색 기능에서 Boolean 기반 Blind SQL Injection으로 목표 계정의 비밀번호를 한 글자씩 추출하고, 그 계정으로 로그인해 플래그를 얻는 문제였다.
