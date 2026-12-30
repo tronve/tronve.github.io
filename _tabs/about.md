@@ -59,6 +59,8 @@ description: 만든 기능도, 정상이라는 표시도 직접 돌려 확인하
 <dl class="tv-timeline" markdown="0">
   <dt>2026.09 - 2026.12</dt>
   <dd><strong>드림시스 산학협력 캡스톤</strong><a href="{{ '/posts/drimflow-execution-engine/' | relative_url }}">DrimFlow</a> 실행 엔진, <a href="{{ '/posts/postgres-dr-lab/' | relative_url }}">재해 복구 훈련</a>, <a href="{{ '/posts/kubernetes-rollback-drain/' | relative_url }}">Kubernetes 배포</a>, <a href="{{ '/posts/security-audit-isms-p/' | relative_url }}">보안 점검</a></dd>
+  <dt>2026.08</dt>
+  <dd><strong>CCA 광복절 기념 세미나 발표</strong>전국사이버보안동아리연합 Safety Korea 2026, 입문자를 위한 AWS 실무 보안 가이드</dd>
   <dt>2026.06 - 2026.12</dt>
   <dd><strong>화이트햇 스쿨 4기</strong><a href="{{ '/posts/whitehat-4th-project-retro/' | relative_url }}">EKS 공급망 보안</a> 팀 프로젝트 PM</dd>
   <dt>2026.03 - 2026.12</dt>
