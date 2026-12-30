@@ -9,7 +9,7 @@ description: 만든 기능도, 정상이라는 표시도 직접 돌려 확인하
 
 중앙대학교 소프트웨어학부에서 공부하고 있습니다. Spring으로 워크플로 엔진의 실행 부분을 만들었고, 그 엔진이 돌아가는 서버를 일부러 지우고 버전을 되돌려 가며 복구를 연습했습니다. 화이트햇 스쿨에서는 8명이 만든 EKS 공급망 보안 프로젝트의 PM을 맡아 공격 시나리오를 직접 실행했습니다.
 
-서비스를 만들고 운영할수록 "이 구조는 정말 안전한가"라는 질문이 커져, 백엔드와 인프라, 클라우드 보안을 함께 공부하고 있습니다. 지금은 HSPACE 나이츠 프론티어 3기에서 운영체제와 네트워크 같은 기초를 다시 다지고 있습니다.
+서비스를 만들고 운영할수록 "이 구조는 정말 안전한가"라는 질문이 커져, 백엔드와 인프라, 클라우드 보안을 함께 공부하고 있습니다.
 
 ## 일하는 방식
 
@@ -57,8 +57,6 @@ description: 만든 기능도, 정상이라는 표시도 직접 돌려 확인하
 ## 활동
 
 <dl class="tv-timeline" markdown="0">
-  <dt>2026.11 - 2027.05</dt>
-  <dd><strong>HSPACE 나이츠 프론티어 3기</strong>운영체제, 네트워크 등 보안 기초</dd>
   <dt>2026.09 - 2026.12</dt>
   <dd><strong>드림시스 산학협력 캡스톤</strong><a href="{{ '/posts/drimflow-execution-engine/' | relative_url }}">DrimFlow</a> 실행 엔진, <a href="{{ '/posts/postgres-dr-lab/' | relative_url }}">재해 복구 훈련</a>, <a href="{{ '/posts/kubernetes-rollback-drain/' | relative_url }}">Kubernetes 배포</a>, <a href="{{ '/posts/security-audit-isms-p/' | relative_url }}">보안 점검</a></dd>
   <dt>2026.06 - 2026.12</dt>
